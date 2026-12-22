@@ -1,0 +1,23 @@
+{
+  "name": "gatepass",
+  "private": true,
+  "license": "MIT",
+  "description": "Gatepass — Open-source Event Ticket Booking, Signed QR Pass & Gate Check-in Platform (NestJS + React + Vite + Tailwind + Prisma)",
+  "packageManager": "pnpm@10.33.2",
+  "scripts": {
+    "dev": "bun --filter \"./apps/*\" dev",
+    "dev:api": "bun --filter api start:dev",
+    "dev:web": "bun --filter web dev",
+    "build": "bun --filter api build && bun --filter web build",
+    "typecheck": "bun --filter api typecheck && bun --filter web typecheck",
+    "lint": "bun --filter api lint && bun --filter web lint",
+    "test": "bun --filter api test",
+    "db:use:mongodb": "bun --filter api db:use:mongodb",
+    "db:use:postgres": "bun --filter api db:use:postgres",
+    "db:use:mysql": "bun --filter api db:use:mysql",
+    "db:push": "bun --filter api db:push",
+    "db:generate": "bun --filter api db:generate",
+    "db:studio": "bun --filter api db:studio",
+    "db:seed": "bun --filter api db:seed"
+  }
+}

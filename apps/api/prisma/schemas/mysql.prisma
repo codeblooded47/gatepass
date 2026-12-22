@@ -1,0 +1,435 @@
+// Spotlight Production — Event Ticket Booking & Management Platform
+// Prisma ORM v6 (MySQL connector). Money is stored as integer paise (INR).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  STAFF
+  CUSTOMER
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  DEACTIVATED
+}
+
+enum BookingStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  PAYMENT_FAILED
+  CANCELLED
+  REFUNDED
+  EXPIRED
+}
+
+enum TicketStatus {
+  PENDING_PAYMENT
+  ACTIVE
+  USED
+  CANCELLED
+  REFUNDED
+  INVALID
+}
+
+enum ScanResult {
+  VALID
+  ALREADY_USED
+  INVALID
+  PAYMENT_PENDING
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentStatus {
+  CREATED
+  PENDING
+  SUCCESS
+  FAILED
+  REFUNDED
+}
+
+enum RefundStatus {
+  PENDING
+  PROCESSED
+  FAILED
+}
+
+enum DiscountType {
+  PERCENT
+  FIXED
+}
+
+enum NotificationChannel {
+  EMAIL
+  WHATSAPP
+}
+
+enum NotificationStatus {
+  QUEUED
+  SENT
+  FAILED
+}
+
+model User {
+  id                  String    @id @default(cuid())
+  email               String    @unique
+  phone               String?
+  name                String
+  passwordHash        String
+  role                Role      @default(CUSTOMER)
+  isActive            Boolean   @default(true)
+  tokenVersion        Int       @default(0)
+  failedLoginAttempts Int       @default(0)
+  lockedUntil         DateTime?
+  lastLoginAt         DateTime?
+  passwordChangedAt   DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  bookings         Booking[]         @relation("CustomerBookings")
+  scannedTickets   Ticket[]          @relation("ScannedTickets")
+  staffAssignments StaffAssignment[]
+  scanLogs         ScanLog[]
+  activityLogs     ActivityLog[]
+  referrals        Referral[]
+  refreshTokens    RefreshToken[]
+}
+
+model Event {
+  id           String      @id @default(cuid())
+  slug         String      @unique
+  title        String
+  tagline      String? @db.Text
+  description  String  @db.Text
+  category     String?
+  artists      Json?
+  venueName    String
+  venueAddress String  @db.Text
+  city         String
+  startsAt     DateTime
+  endsAt       DateTime?
+  doorsOpenAt  DateTime?
+  bannerUrl    String? @db.Text
+  gallery      Json?
+  status       EventStatus @default(DRAFT)
+  isFeatured   Boolean     @default(false)
+  publishedAt  DateTime?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  ticketCategories TicketCategory[]
+  bookings         Booking[]
+  gates            Gate[]
+  staffAssignments StaffAssignment[]
+  scanLogs         ScanLog[]
+  promoCodes       PromoCode[]
+  tickets          Ticket[]
+
+  @@index([status, startsAt])
+}
+
+model TicketCategory {
+  id            String   @id @default(cuid())
+  eventId       String  
+  event         Event    @relation(fields: [eventId], references: [id])
+  name          String
+  description   String? @db.Text
+  pricePaise    Int
+  admitCount    Int      @default(1)
+  capacity      Int
+  soldCount     Int      @default(0)
+  maxPerBooking Int      @default(6)
+  isActive      Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  bookingItems BookingItem[]
+  tickets      Ticket[]
+
+  @@index([eventId])
+}
+
+model Booking {
+  id            String        @id @default(cuid())
+  bookingCode   String        @unique
+  accessToken   String        @unique
+  idempotencyKey String?      @unique
+  eventId       String       
+  event         Event         @relation(fields: [eventId], references: [id])
+  customerId    String?      
+  customer      User?         @relation("CustomerBookings", fields: [customerId], references: [id])
+  customerName  String
+  customerEmail String
+  customerPhone String
+  subtotalPaise Int
+  discountPaise Int           @default(0)
+  totalPaise    Int
+  currency      String        @default("INR")
+  status        BookingStatus @default(PENDING_PAYMENT)
+  promoCodeId   String?      
+  promoCode     PromoCode?    @relation(fields: [promoCodeId], references: [id])
+  referralCode  String?
+  notes         String? @db.Text
+  paidAt        DateTime?
+  cancelledAt   DateTime?
+  refundedAt    DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  items         BookingItem[]
+  tickets       Ticket[]
+  payments      Payment[]
+  refunds       Refund[]
+  scanLogs      ScanLog[]
+  notifications Notification[]
+
+  @@index([eventId])
+  @@index([customerEmail])
+  @@index([customerPhone])
+  @@index([status])
+}
+
+model BookingItem {
+  id               String         @id @default(cuid())
+  bookingId        String        
+  booking          Booking        @relation(fields: [bookingId], references: [id])
+  ticketCategoryId String        
+  ticketCategory   TicketCategory @relation(fields: [ticketCategoryId], references: [id])
+  categoryName     String
+  quantity         Int
+  admitCount       Int
+  unitPricePaise   Int
+  lineTotalPaise   Int
+  createdAt        DateTime       @default(now())
+
+  tickets Ticket[]
+
+  @@index([bookingId])
+}
+
+model Ticket {
+  id               String         @id @default(cuid())
+  bookingId        String        
+  booking          Booking        @relation(fields: [bookingId], references: [id])
+  bookingItemId    String        
+  bookingItem      BookingItem    @relation(fields: [bookingItemId], references: [id])
+  eventId          String        
+  event            Event          @relation(fields: [eventId], references: [id])
+  ticketCategoryId String        
+  ticketCategory   TicketCategory @relation(fields: [ticketCategoryId], references: [id])
+  qrToken          String         @unique
+  attendeeIndex    Int
+  attendeeName     String?
+  status           TicketStatus   @default(PENDING_PAYMENT)
+  scannedAt        DateTime?
+  scannedById      String?       
+  scannedBy        User?          @relation("ScannedTickets", fields: [scannedById], references: [id])
+  scannedGateId    String?       
+  scannedGate      Gate?          @relation(fields: [scannedGateId], references: [id])
+  transferredAt    DateTime?
+  transferNote     String? @db.Text
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  scanLogs ScanLog[]
+
+  @@index([bookingId])
+  @@index([eventId])
+  @@index([status])
+}
+
+model Payment {
+  id                String        @id @default(cuid())
+  bookingId         String       
+  booking           Booking       @relation(fields: [bookingId], references: [id])
+  provider          String        @default("RAZORPAY")
+  providerOrderId   String?       @unique
+  providerPaymentId String?       @unique
+  providerSignature String?
+  method            String?
+  amountPaise       Int
+  currency          String        @default("INR")
+  status            PaymentStatus @default(CREATED)
+  gatewayFeePaise   Int           @default(0)
+  failureReason     String? @db.Text
+  rawPayload        Json?
+  verifiedAt        DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  refunds Refund[]
+
+  @@index([bookingId])
+}
+
+model Refund {
+  id               String       @id @default(cuid())
+  paymentId        String      
+  payment          Payment      @relation(fields: [paymentId], references: [id])
+  bookingId        String      
+  booking          Booking      @relation(fields: [bookingId], references: [id])
+  amountPaise      Int
+  reason           String? @db.Text
+  providerRefundId String?
+  status           RefundStatus @default(PENDING)
+  processedAt      DateTime?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  @@index([bookingId])
+}
+
+model Gate {
+  id        String   @id @default(cuid())
+  eventId   String  
+  event     Event    @relation(fields: [eventId], references: [id])
+  name      String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  assignments StaffAssignment[]
+  scanLogs    ScanLog[]
+  tickets     Ticket[]
+
+  @@index([eventId])
+}
+
+model StaffAssignment {
+  id        String   @id @default(cuid())
+  staffId   String  
+  staff     User     @relation(fields: [staffId], references: [id])
+  eventId   String  
+  event     Event    @relation(fields: [eventId], references: [id])
+  gateId    String  
+  gate      Gate     @relation(fields: [gateId], references: [id])
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([staffId])
+  @@index([eventId, gateId])
+}
+
+model ScanLog {
+  id           String     @id @default(cuid())
+  ticketId     String?   
+  ticket       Ticket?    @relation(fields: [ticketId], references: [id])
+  bookingId    String?   
+  booking      Booking?   @relation(fields: [bookingId], references: [id])
+  eventId      String    
+  event        Event      @relation(fields: [eventId], references: [id])
+  gateId       String    
+  gate         Gate       @relation(fields: [gateId], references: [id])
+  staffId      String    
+  staff        User       @relation(fields: [staffId], references: [id])
+  scannedToken String
+  result       ScanResult
+  message      String? @db.Text
+  deviceInfo   String? @db.Text
+  scannedAt    DateTime   @default(now())
+
+  @@index([eventId, scannedAt])
+  @@index([staffId, scannedAt])
+  @@index([gateId, scannedAt])
+}
+
+model PromoCode {
+  id                 String       @id @default(cuid())
+  code               String       @unique
+  description        String? @db.Text
+  discountType       DiscountType
+  discountValue      Int
+  maxDiscountPaise   Int?
+  minOrderPaise      Int?
+  maxUses            Int?
+  maxUsesPerCustomer Int?
+  usedCount          Int          @default(0)
+  validFrom          DateTime?
+  validUntil         DateTime?
+  isActive           Boolean      @default(true)
+  eventId            String?     
+  event              Event?       @relation(fields: [eventId], references: [id])
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+
+  bookings Booking[]
+}
+
+model Referral {
+  id            String   @id @default(cuid())
+  code          String   @unique
+  ownerId       String? 
+  owner         User?    @relation(fields: [ownerId], references: [id])
+  rewardPercent Int      @default(0)
+  usesCount     Int      @default(0)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Notification {
+  id                String              @id @default(cuid())
+  channel           NotificationChannel
+  recipient         String
+  subject           String?
+  body              String @db.Text
+  template          String?
+  bookingId         String?            
+  booking           Booking?            @relation(fields: [bookingId], references: [id])
+  status            NotificationStatus  @default(QUEUED)
+  providerMessageId String?
+  error             String? @db.Text
+  metadata          Json?
+  sentAt            DateTime?
+  createdAt         DateTime            @default(now())
+
+  @@index([bookingId])
+  @@index([status])
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  actorId    String? 
+  actor      User?    @relation(fields: [actorId], references: [id])
+  actorRole  Role?
+  action     String
+  entityType String?
+  entityId   String?
+  metadata   Json?
+  ip         String?
+  userAgent  String? @db.Text
+  createdAt  DateTime @default(now())
+
+  @@index([actorId])
+  @@index([action])
+  @@index([createdAt])
+}
+
+model RefreshToken {
+  id             String    @id @default(cuid())
+  userId         String   
+  user           User      @relation(fields: [userId], references: [id])
+  tokenHash      String    @unique
+  familyId       String
+  expiresAt      DateTime
+  revokedAt      DateTime?
+  replacedByHash String?
+  ip             String?
+  userAgent      String? @db.Text
+  createdAt      DateTime  @default(now())
+
+  @@index([userId])
+  @@index([familyId])
+  @@index([expiresAt])
+}

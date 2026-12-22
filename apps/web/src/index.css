@@ -1,0 +1,353 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Spotlight brand — sampled from the logo (image.png):
+ * vivid purple tile #8340DF with glossy cream lettering #FFF3E5.
+ */
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif,
+    system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-ink-950: #120a24;
+  --color-ink-900: #1c1036;
+  --color-ink-800: #2b1a4e;
+  --color-ink-700: #3f2a69;
+  --color-ink-600: #574184;
+
+  --color-canvas: #faf8fe;
+  --color-panel: #f5f1fb;
+
+  /* Admin console neutrals (mirrors the borderless DOSH portal v2 surfaces). */
+  --color-mist: #f1f1f1;
+  --color-tile: #f7f7f7;
+
+  --shadow-hairline:
+    0 1px 0 rgba(26, 26, 26, 0.07), 0 0 0 1px rgba(26, 26, 26, 0.025);
+
+  --color-cream-50: #fffaf4;
+  --color-cream-100: #fff3e5;
+  --color-cream-200: #f4e4d3;
+  --color-cream-300: #e6cdb4;
+
+  --color-spot-50: #f6f0fe;
+  --color-spot-100: #ece0fd;
+  --color-spot-200: #dcc5fc;
+  --color-spot-300: #c9a9ff;
+  --color-spot-400: #a56bf5;
+  --color-spot-500: #8340df;
+  --color-spot-600: #6b2bc8;
+  --color-spot-700: #54209f;
+  --color-spot-800: #3e1678;
+}
+
+/* shadcn/ui semantic tokens mapped onto the Spotlight palette. */
+:root {
+  --radius: 0.75rem;
+
+  --background: #faf8fe;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #8340df;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f1f1;
+  --secondary-foreground: #1a1a1a;
+  --muted: #f1f1f1;
+  --muted-foreground: #6b6b6b;
+  --accent: #f1f1f1;
+  --accent-foreground: #1a1a1a;
+  --destructive: #e11d48;
+  --border: #e6e4ea;
+  --input: #e3e3e3;
+  --ring: #8340df;
+
+  --sidebar: #120a24;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #8340df;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(255, 255, 255, 0.08);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #a56bf5;
+}
+
+.dark {
+  --background: #09090b;
+  --foreground: #f4f4f5;
+  --card: #111113;
+  --card-foreground: #f4f4f5;
+  --popover: #16161a;
+  --popover-foreground: #f4f4f5;
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+  --secondary: #18181b;
+  --secondary-foreground: #f4f4f5;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: #222226;
+  --accent-foreground: #f4f4f5;
+  --destructive: #f43f5e;
+  --border: #26262b;
+  --input: #2c2c33;
+  --ring: #8b5cf6;
+
+  --color-canvas: #09090b;
+  --color-panel: #0e0e11;
+  --color-mist: #09090b;
+  --color-tile: #18181b;
+  /* Keep ink-* dark so bg-ink-950 hero/footer/headers stay true black. */
+  --color-ink-950: #0b0b0f;
+  --color-ink-900: #111116;
+  --color-ink-800: #18181e;
+  --color-ink-700: #22222a;
+  --color-ink-600: #2c2c36;
+  --color-spot-50: #1a1523;
+  --color-spot-100: #241c33;
+  --shadow-hairline:
+    0 1px 0 rgba(255, 255, 255, 0.04), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Force hardcoded white utility surfaces & dark ink text to adapt cleanly in dark mode. */
+.dark .bg-white,
+.dark .bg-white\/95,
+.dark .bg-white\/90,
+.dark .bg-white\/85,
+.dark .bg-white\/80,
+.dark .bg-white\/70 {
+  background-color: #111113 !important;
+}
+
+.dark .text-ink-950,
+.dark .text-ink-900 {
+  color: #f4f4f5;
+}
+
+.dark .text-ink-800,
+.dark .text-ink-800\/75,
+.dark .text-ink-700 {
+  color: #d4d4d8;
+}
+
+.dark .admin-shell {
+  background-color: #09090b;
+}
+
+.dark .admin-shell aside,
+.dark .admin-shell header {
+  background-color: #111113;
+  border-color: #26262b;
+}
+
+.dark .admin-shell [data-slot="card"] {
+  background-color: #111113;
+}
+
+.dark .admin-shell table tr:hover {
+  background-color: #18181b;
+}
+
+.dark .admin-shell select,
+.dark .admin-shell input[data-slot="input"]:not([type="checkbox"]),
+.dark .admin-shell textarea[data-slot="textarea"],
+.dark .admin-shell [data-slot="select-trigger"] {
+  background-color: #18181b;
+  border-color: #2c2c33;
+  color: #f4f4f5;
+}
+
+.dark .bg-spot-100\/80 {
+  background-color: #241c33;
+}
+
+.dark .text-spot-700,
+.dark .text-spot-600 {
+  color: #c4b5fd;
+}
+
+.dark header {
+  border-color: #26262b;
+}
+
+.dark footer {
+  background-color: #0b0b0f;
+  border-top: 1px solid #26262b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not(:disabled),
+  [role="combobox"]:not(:disabled),
+  [role="checkbox"]:not(:disabled),
+  [role="switch"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: var(--color-spot-200);
+    color: var(--color-ink-950);
+  }
+
+  /* Date/time pickers on iOS Safari otherwise collapse to zero width. */
+  input[type="datetime-local"] {
+    min-width: 0;
+    max-width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  input[type="datetime-local"]::-webkit-date-and-time-value {
+    text-align: left;
+  }
+}
+
+@utility brand-gradient-text {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-cream-100) 0%,
+    var(--color-cream-200) 38%,
+    var(--color-spot-200) 100%
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+@utility surface-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 1px 2px rgba(18, 10, 36, 0.04),
+    0 12px 32px -20px rgba(18, 10, 36, 0.18);
+}
+
+@utility dot-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(255, 255, 255, 0.14) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+}
+
+/*
+ * Admin console surfaces — modelled on the borderless DOSH HSP Portal v2
+ * dashboard: soft grey canvas, white cards with a hairline ring instead of
+ * borders, flat controls and compact density on desktop.
+ */
+.admin-shell {
+  background-color: var(--color-mist);
+}
+
+.admin-shell [data-slot="card"] {
+  border-width: 0;
+  box-shadow: var(--shadow-hairline);
+}
+
+.admin-shell [data-slot="card-header"].border-b,
+.admin-shell [data-slot="card-footer"].border-t {
+  border-width: 0;
+}
+
+.admin-shell input[data-slot="input"]:not([type="checkbox"]),
+.admin-shell textarea[data-slot="textarea"],
+.admin-shell [data-slot="select-trigger"] {
+  background-color: var(--card);
+  border-color: var(--input);
+}
+
+.admin-shell input[data-slot="input"]:not([type="checkbox"]):focus-visible,
+.admin-shell textarea[data-slot="textarea"]:focus-visible,
+.admin-shell [data-slot="select-trigger"]:focus-visible {
+  border-color: var(--ring);
+}
+
+@media (min-width: 640px) {
+  .admin-shell button[data-slot="button"]:not([data-size^="icon"]) {
+    height: 2rem;
+    min-height: 2rem;
+    padding-inline: 0.625rem;
+    gap: 0.375rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+
+  .admin-shell button[data-slot="button"]:not([data-size^="icon"]) svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .admin-shell button[data-slot="button"][data-size="icon-sm"] {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .admin-shell button[data-slot="button"][data-size="icon"] {
+    width: 2.125rem;
+    height: 2.25rem;
+  }
+
+  .admin-shell input[data-slot="input"]:not([type="checkbox"]),
+  .admin-shell [data-slot="select-trigger"] {
+    height: 2rem;
+    min-height: 2rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .admin-shell textarea[data-slot="textarea"] {
+    font-size: 0.75rem;
+  }
+}

@@ -1,0 +1,13 @@
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module.js';
+import { configureApp } from './app.setup.js';
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule, { bodyParser: false });
+  configureApp(app);
+  await app.listen(process.env.PORT ?? 4100);
+}
+bootstrap().catch((err: unknown) => {
+  console.error('Failed to start server:', err);
+  process.exit(1);
+});
