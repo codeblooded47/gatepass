@@ -57,8 +57,8 @@ function layout(params: {
           <tr>
             <td style="background-color:#ffffff;padding:28px 28px 18px;text-align:center;border-bottom:1px solid #ece8f3;">
               <div style="margin-bottom:12px;">
-                <span style="display:inline-block;background-color:#f3ecfc;border:1px solid #dfd0f8;border-radius:999px;padding:5px 14px;font-size:12px;font-weight:800;letter-spacing:1.4px;color:#5b21b6;text-transform:uppercase;">
-                  Spotlight Production
+                <span style="display:inline-block;background-color:#f3ecfc;border:1px solid #dfd0f8;border-radius:999px;padding:5px 14px;font-size:12px;font-weight:800;letter-spacing:1.4px;color:#156e44;text-transform:uppercase;">
+                  Gatepass
                 </span>
               </div>
               <div style="margin-bottom:10px;">
@@ -83,7 +83,7 @@ function layout(params: {
           <!-- Footer -->
           <tr>
             <td style="background-color:#faf9fc;border-top:1px solid #ece8f3;padding:18px 28px;text-align:center;font-size:12px;line-height:1.6;color:#6b6478;">
-              <div style="font-weight:700;color:#3d364a;margin-bottom:4px;">Spotlight Production</div>
+              <div style="font-weight:700;color:#3d364a;margin-bottom:4px;">Gatepass</div>
               <div>Each QR pass is valid for single entry at the gate. Please keep your ticket link private.</div>
             </td>
           </tr>
@@ -117,13 +117,13 @@ export function renderBookingConfirmedHtml(params: {
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
           <tr>
             <td style="padding-bottom:12px;border-bottom:1px dashed #d6c3f7;">
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#5b21b6;">Booking ID</div>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#156e44;">Booking ID</div>
               <div style="font-size:20px;font-weight:800;color:#181028;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:2px;">
                 ${escapeHtml(params.bookingCode)}
               </div>
             </td>
             <td align="right" style="padding-bottom:12px;border-bottom:1px dashed #d6c3f7;vertical-align:top;">
-              <span style="display:inline-block;background-color:#f3ecfc;border:1px solid #dfd0f8;color:#5b21b6;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;">
+              <span style="display:inline-block;background-color:#f3ecfc;border:1px solid #dfd0f8;color:#156e44;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;">
                 ${params.ticketsCount} QR ${passWord}
               </span>
             </td>
@@ -164,12 +164,12 @@ export function renderOtpEmailHtml(params: { code: string; email: string }): str
   const bodyHtml = `
     <tr>
       <td style="font-size:15px;line-height:1.6;color:#3d364a;padding-bottom:18px;text-align:center;">
-        Use this 6-digit verification code to sign in to your Spotlight account (<strong style="color:#181028;">${escapeHtml(params.email)}</strong>):
+        Use this 6-digit verification code to sign in to your Gatepass account (<strong style="color:#181028;">${escapeHtml(params.email)}</strong>):
       </td>
     </tr>
     <tr>
       <td align="center" style="padding:8px 0 20px;">
-        <div style="display:inline-block;background-color:#f3ecfc;border:1px solid #dfd0f8;border-radius:14px;padding:16px 28px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:32px;font-weight:800;letter-spacing:8px;color:#5b21b6;">
+        <div style="display:inline-block;background-color:#f3ecfc;border:1px solid #dfd0f8;border-radius:14px;padding:16px 28px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:32px;font-weight:800;letter-spacing:8px;color:#156e44;">
           ${escapeHtml(params.code)}
         </div>
       </td>
@@ -181,10 +181,10 @@ export function renderOtpEmailHtml(params: { code: string; email: string }): str
     </tr>
   `;
   return layout({
-    preheader: `Your Spotlight verification code is ${params.code}`,
+    preheader: `Your Gatepass verification code is ${params.code}`,
     badgeText: 'Sign-in Code',
     badgeBg: '#f3ecfc',
-    badgeColor: '#5b21b6',
+    badgeColor: '#156e44',
     heading: 'Verify your email',
     bodyHtml,
   });
@@ -200,17 +200,17 @@ export function renderAdminInviteEmailHtml(params: {
   const bodyHtml = `
     <tr>
       <td style="font-size:15px;line-height:1.6;color:#3d364a;padding-bottom:18px;">
-        Hi <strong style="color:#181028;">${escapeHtml(params.name)}</strong>, you’ve been invited to the <strong>Spotlight</strong> team as <strong style="color:#5b21b6;">${escapeHtml(params.roleLabel)}</strong>.
+        Hi <strong style="color:#181028;">${escapeHtml(params.name)}</strong>, you’ve been invited to the <strong>Gatepass</strong> team as <strong style="color:#156e44;">${escapeHtml(params.roleLabel)}</strong>.
       </td>
     </tr>
     <tr>
       <td style="background-color:#faf9fc;border:1px solid #e4d8fa;border-radius:14px;padding:18px 20px;">
-        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#5b21b6;">Sign-in email</div>
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#156e44;">Sign-in email</div>
         <div style="font-size:15px;font-weight:700;color:#181028;margin-top:2px;">
           ${escapeHtml(params.email)}
         </div>
         <div style="height:12px;"></div>
-        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#5b21b6;">Temporary password</div>
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#156e44;">Temporary password</div>
         <div style="font-size:17px;font-weight:800;color:#181028;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:2px;">
           ${escapeHtml(params.tempPassword)}
         </div>
@@ -223,14 +223,14 @@ export function renderAdminInviteEmailHtml(params: {
     </tr>
   `;
   return layout({
-    preheader: `You're invited to Spotlight as ${params.roleLabel}`,
+    preheader: `You're invited to Gatepass as ${params.roleLabel}`,
     badgeText: `Invited · ${params.roleLabel}`,
     badgeBg: '#f3ecfc',
-    badgeColor: '#5b21b6',
+    badgeColor: '#156e44',
     heading: 'Welcome to the team',
     bodyHtml,
     ctaUrl: params.loginUrl,
-    ctaLabel: 'Open Spotlight Console',
+    ctaLabel: 'Open Gatepass Console',
   });
 }
 

@@ -820,12 +820,12 @@ export class BookingsService {
         : `${webBase}/account/bookings/${booking.id}`;
     const subject =
       kind === 'confirmed'
-        ? `Your Spotlight tickets are confirmed — ${booking.bookingCode}`
+        ? `Your Gatepass tickets are confirmed — ${booking.bookingCode}`
         : `Refund processed for booking ${booking.bookingCode}`;
     const body =
       kind === 'confirmed'
-        ? `Hi ${booking.customerName},\n\nYour booking ${booking.bookingCode} for ${event.title} on ${when} at ${event.venueName}, ${event.city} is confirmed.\n\n${ticketsCount} individual QR pass${ticketsCount === 1 ? ' is' : 'es are'} ready — show each QR once at the gate:\n${ticketLink}\n\nSee you there!\nSpotlight Production`
-        : `Hi ${booking.customerName},\n\nA refund of ₹${(refundAmountPaise / 100).toFixed(2)} for booking ${booking.bookingCode} (${event.title}) has been processed. It should reflect in your account within 5–7 business days.\n\nSpotlight Production`;
+        ? `Hi ${booking.customerName},\n\nYour booking ${booking.bookingCode} for ${event.title} on ${when} at ${event.venueName}, ${event.city} is confirmed.\n\n${ticketsCount} individual QR pass${ticketsCount === 1 ? ' is' : 'es are'} ready — show each QR once at the gate:\n${ticketLink}\n\nSee you there!\nGatepass`
+        : `Hi ${booking.customerName},\n\nA refund of ₹${(refundAmountPaise / 100).toFixed(2)} for booking ${booking.bookingCode} (${event.title}) has been processed. It should reflect in your account within 5–7 business days.\n\nGatepass`;
     const html =
       kind === 'confirmed'
         ? renderBookingConfirmedHtml({
@@ -1697,10 +1697,10 @@ export class BookingsService {
     const lastCode = booking.tickets[booking.tickets.length - 1]?.qrToken;
     const filename =
       booking.tickets.length === 1 && firstCode
-        ? `spotlight-ticket-${firstCode}.pdf`
+        ? `gatepass-ticket-${firstCode}.pdf`
         : firstCode && lastCode
-          ? `spotlight-tickets-${firstCode}-${lastCode}.pdf`
-          : `spotlight-tickets-${booking.bookingCode}.pdf`;
+          ? `gatepass-tickets-${firstCode}-${lastCode}.pdf`
+          : `gatepass-tickets-${booking.bookingCode}.pdf`;
     return { buffer, filename };
   }
 

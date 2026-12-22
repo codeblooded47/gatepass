@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 
 type Theme = 'light' | 'dark';
 
-const STORAGE_KEY = 'spotlight_theme';
+const STORAGE_KEY = 'gatepass_theme';
 
 function readInitialTheme(): Theme {
   if (typeof window === 'undefined') return 'light';

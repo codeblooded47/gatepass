@@ -238,7 +238,7 @@ export function EventDetailsForm({
             required
             minLength={3}
             maxLength={120}
-            placeholder="e.g. Spotlight Live 2026"
+            placeholder="e.g. Gatepass Live 2026"
           />
         </Field>
         <Field label="Tagline" htmlFor="ev-tagline" hint="Short punchline (optional).">

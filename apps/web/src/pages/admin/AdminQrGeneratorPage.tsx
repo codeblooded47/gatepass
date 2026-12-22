@@ -126,7 +126,7 @@ function BatchTag({ item }: { item: BatchQrItem }) {
         {item.code}
       </p>
       <p className="mt-0.5 text-[10px] font-semibold tracking-widest text-neutral-500 uppercase">
-        Spotlight Live
+        Gatepass Live
       </p>
       <span className="mt-1.5 print:hidden">
         <Badge tone={statusBadgeTone(item.status)}>
@@ -138,7 +138,7 @@ function BatchTag({ item }: { item: BatchQrItem }) {
 }
 
 export function AdminQrGeneratorPage() {
-  const [codeInput, setCodeInput] = useState('SPTGCD01');
+  const [codeInput, setCodeInput] = useState('GP01');
   const [single, setSingle] = useState<SingleQrResponse | null>(null);
   const [singleBusy, setSingleBusy] = useState(false);
   const [singleError, setSingleError] = useState<string | null>(null);
@@ -230,7 +230,7 @@ export function AdminQrGeneratorPage() {
       <div className="print:hidden">
         <PageHeader
           title="QR Code Generator"
-          description="Generate deterministic, signed QR tags for SPTGCD01 to SPTGCD2000+. Each code always maps to the exact same QR code before and after purchase."
+          description="Generate deterministic, signed QR tags for GP01 to GP2000+. Each code always maps to the exact same QR code before and after purchase."
         />
       </div>
 
@@ -242,7 +242,7 @@ export function AdminQrGeneratorPage() {
             Single code generator
           </CardTitle>
           <CardDescription>
-            Enter any code (e.g. <code>SPTGCD01</code>, <code>SPTGCD2000</code>, or just a
+            Enter any code (e.g. <code>GP01</code>, <code>GP2000</code>, or just a
             number like <code>42</code>) to get its permanent signed QR code and live status.
           </CardDescription>
         </CardHeader>
@@ -252,7 +252,7 @@ export function AdminQrGeneratorPage() {
               <Input
                 value={codeInput}
                 onChange={(e) => setCodeInput(e.target.value)}
-                placeholder="SPTGCD01"
+                placeholder="GP01"
                 className="font-mono uppercase"
               />
             </Field>

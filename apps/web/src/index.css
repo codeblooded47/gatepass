@@ -4,110 +4,109 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Spotlight brand — sampled from the logo (image.png):
- * vivid purple tile #8340DF with glossy cream lettering #FFF3E5.
+ * Gatepass palette — calm forest green & warm stone neutrals.
  */
 @theme {
   --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif,
     system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --color-ink-950: #120a24;
-  --color-ink-900: #1c1036;
-  --color-ink-800: #2b1a4e;
-  --color-ink-700: #3f2a69;
-  --color-ink-600: #574184;
+  --color-ink-950: #0e1512;
+  --color-ink-900: #16201b;
+  --color-ink-800: #223029;
+  --color-ink-700: #33453c;
+  --color-ink-600: #4c6257;
 
-  --color-canvas: #faf8fe;
-  --color-panel: #f5f1fb;
+  --color-canvas: #f8f9f7;
+  --color-panel: #f1f4f0;
 
-  /* Admin console neutrals (mirrors the borderless DOSH portal v2 surfaces). */
-  --color-mist: #f1f1f1;
-  --color-tile: #f7f7f7;
+  /* Admin console neutrals. */
+  --color-mist: #f3f4f2;
+  --color-tile: #f6f7f5;
 
   --shadow-hairline:
-    0 1px 0 rgba(26, 26, 26, 0.07), 0 0 0 1px rgba(26, 26, 26, 0.025);
+    0 1px 0 rgba(14, 21, 18, 0.06), 0 0 0 1px rgba(14, 21, 18, 0.03);
 
-  --color-cream-50: #fffaf4;
-  --color-cream-100: #fff3e5;
-  --color-cream-200: #f4e4d3;
-  --color-cream-300: #e6cdb4;
+  --color-cream-50: #fafaf7;
+  --color-cream-100: #f3f3ec;
+  --color-cream-200: #e5e7dc;
+  --color-cream-300: #d1d6c5;
 
-  --color-spot-50: #f6f0fe;
-  --color-spot-100: #ece0fd;
-  --color-spot-200: #dcc5fc;
-  --color-spot-300: #c9a9ff;
-  --color-spot-400: #a56bf5;
-  --color-spot-500: #8340df;
-  --color-spot-600: #6b2bc8;
-  --color-spot-700: #54209f;
-  --color-spot-800: #3e1678;
+  --color-spot-50: #f2f7f4;
+  --color-spot-100: #e1efe7;
+  --color-spot-200: #c3e0ce;
+  --color-spot-300: #8fc4a4;
+  --color-spot-400: #3d9464;
+  --color-spot-500: #156e44;
+  --color-spot-600: #105a37;
+  --color-spot-700: #0b462b;
+  --color-spot-800: #083420;
 }
 
-/* shadcn/ui semantic tokens mapped onto the Spotlight palette. */
+/* shadcn/ui semantic tokens mapped onto the Gatepass green palette. */
 :root {
-  --radius: 0.75rem;
+  --radius: 0.625rem;
 
-  --background: #faf8fe;
-  --foreground: #1a1a1a;
+  --background: #f8f9f7;
+  --foreground: #141a17;
   --card: #ffffff;
-  --card-foreground: #1a1a1a;
+  --card-foreground: #141a17;
   --popover: #ffffff;
-  --popover-foreground: #1a1a1a;
-  --primary: #8340df;
+  --popover-foreground: #141a17;
+  --primary: #156e44;
   --primary-foreground: #ffffff;
-  --secondary: #f1f1f1;
-  --secondary-foreground: #1a1a1a;
-  --muted: #f1f1f1;
-  --muted-foreground: #6b6b6b;
-  --accent: #f1f1f1;
-  --accent-foreground: #1a1a1a;
-  --destructive: #e11d48;
-  --border: #e6e4ea;
-  --input: #e3e3e3;
-  --ring: #8340df;
+  --secondary: #eff1ee;
+  --secondary-foreground: #141a17;
+  --muted: #eff1ee;
+  --muted-foreground: #5f6b64;
+  --accent: #edf2ee;
+  --accent-foreground: #141a17;
+  --destructive: #dc2626;
+  --border: #e2e6e0;
+  --input: #d9ded7;
+  --ring: #156e44;
 
-  --sidebar: #120a24;
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: #8340df;
+  --sidebar: #0e1512;
+  --sidebar-foreground: #f2f5f3;
+  --sidebar-primary: #1f8a57;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: rgba(255, 255, 255, 0.08);
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgba(255, 255, 255, 0.1);
-  --sidebar-ring: #a56bf5;
+  --sidebar-border: rgba(255, 255, 255, 0.09);
+  --sidebar-ring: #3d9464;
 }
 
 .dark {
-  --background: #09090b;
-  --foreground: #f4f4f5;
-  --card: #111113;
-  --card-foreground: #f4f4f5;
-  --popover: #16161a;
-  --popover-foreground: #f4f4f5;
-  --primary: #8b5cf6;
-  --primary-foreground: #ffffff;
-  --secondary: #18181b;
-  --secondary-foreground: #f4f4f5;
-  --muted: #18181b;
-  --muted-foreground: #a1a1aa;
-  --accent: #222226;
-  --accent-foreground: #f4f4f5;
-  --destructive: #f43f5e;
-  --border: #26262b;
-  --input: #2c2c33;
-  --ring: #8b5cf6;
+  --background: #0b0e0c;
+  --foreground: #f1f4f2;
+  --card: #121614;
+  --card-foreground: #f1f4f2;
+  --popover: #161b18;
+  --popover-foreground: #f1f4f2;
+  --primary: #22a06b;
+  --primary-foreground: #051b11;
+  --secondary: #181e1b;
+  --secondary-foreground: #f1f4f2;
+  --muted: #181e1b;
+  --muted-foreground: #96a39c;
+  --accent: #1d2521;
+  --accent-foreground: #f1f4f2;
+  --destructive: #f87171;
+  --border: #232a26;
+  --input: #2b342f;
+  --ring: #22a06b;
 
-  --color-canvas: #09090b;
-  --color-panel: #0e0e11;
-  --color-mist: #09090b;
-  --color-tile: #18181b;
-  /* Keep ink-* dark so bg-ink-950 hero/footer/headers stay true black. */
-  --color-ink-950: #0b0b0f;
-  --color-ink-900: #111116;
-  --color-ink-800: #18181e;
-  --color-ink-700: #22222a;
-  --color-ink-600: #2c2c36;
-  --color-spot-50: #1a1523;
-  --color-spot-100: #241c33;
+  --color-canvas: #0b0e0c;
+  --color-panel: #101412;
+  --color-mist: #0b0e0c;
+  --color-tile: #161c19;
+  /* Keep ink-* dark so bg-ink-950 hero/footer/headers stay deep charcoal-pine. */
+  --color-ink-950: #0a0e0c;
+  --color-ink-900: #111614;
+  --color-ink-800: #18201c;
+  --color-ink-700: #212c26;
+  --color-ink-600: #2b3831;
+  --color-spot-50: #102018;
+  --color-spot-100: #162b21;
   --shadow-hairline:
     0 1px 0 rgba(255, 255, 255, 0.04), 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
@@ -119,63 +118,63 @@
 .dark .bg-white\/85,
 .dark .bg-white\/80,
 .dark .bg-white\/70 {
-  background-color: #111113 !important;
+  background-color: #121614 !important;
 }
 
 .dark .text-ink-950,
 .dark .text-ink-900 {
-  color: #f4f4f5;
+  color: #f1f4f2;
 }
 
 .dark .text-ink-800,
 .dark .text-ink-800\/75,
 .dark .text-ink-700 {
-  color: #d4d4d8;
+  color: #cdd5d0;
 }
 
 .dark .admin-shell {
-  background-color: #09090b;
+  background-color: #0b0e0c;
 }
 
 .dark .admin-shell aside,
 .dark .admin-shell header {
-  background-color: #111113;
-  border-color: #26262b;
+  background-color: #121614;
+  border-color: #232a26;
 }
 
 .dark .admin-shell [data-slot="card"] {
-  background-color: #111113;
+  background-color: #121614;
 }
 
 .dark .admin-shell table tr:hover {
-  background-color: #18181b;
+  background-color: #181e1b;
 }
 
 .dark .admin-shell select,
 .dark .admin-shell input[data-slot="input"]:not([type="checkbox"]),
 .dark .admin-shell textarea[data-slot="textarea"],
 .dark .admin-shell [data-slot="select-trigger"] {
-  background-color: #18181b;
-  border-color: #2c2c33;
-  color: #f4f4f5;
+  background-color: #181e1b;
+  border-color: #2b342f;
+  color: #f1f4f2;
 }
 
 .dark .bg-spot-100\/80 {
-  background-color: #241c33;
+  background-color: #162b21;
 }
 
 .dark .text-spot-700,
 .dark .text-spot-600 {
-  color: #c4b5fd;
+  color: #6ee7a8;
 }
 
 .dark header {
-  border-color: #26262b;
+  border-color: #232a26;
 }
 
 .dark footer {
-  background-color: #0b0b0f;
-  border-top: 1px solid #26262b;
+  background-color: #0a0e0c;
+  border-top: 1px solid #232a26;
 }
 
 @theme inline {
@@ -254,22 +253,13 @@
 }
 
 @utility brand-gradient-text {
-  background-image: linear-gradient(
-    100deg,
-    var(--color-cream-100) 0%,
-    var(--color-cream-200) 38%,
-    var(--color-spot-200) 100%
-  );
-  background-clip: text;
-  color: transparent;
+  color: var(--color-spot-300);
 }
 
 @utility surface-card {
   background-color: var(--card);
   border: 1px solid var(--border);
-  box-shadow:
-    0 1px 2px rgba(18, 10, 36, 0.04),
-    0 12px 32px -20px rgba(18, 10, 36, 0.18);
+  box-shadow: 0 1px 2px rgba(14, 21, 18, 0.04);
 }
 
 @utility dot-grid {

@@ -136,7 +136,7 @@ export function AdminLayout() {
           <BrandMark className="size-9 shrink-0" />
           <span className="min-w-0 leading-tight">
             <span className="block truncate text-sm font-semibold tracking-tight text-foreground">
-              Spotlight
+              Gatepass
             </span>
             <span className="mt-0.5 block text-[10px] leading-none font-semibold tracking-widest text-muted-foreground uppercase">
               Admin console
@@ -204,14 +204,14 @@ export function AdminLayout() {
                   <BrandMark className="size-9 shrink-0" />
                   <SheetTitle className="min-w-0 leading-tight">
                     <span className="block truncate text-sm font-semibold tracking-tight text-foreground">
-                      Spotlight
+                      Gatepass
                     </span>
                     <span className="mt-0.5 block text-[10px] leading-none font-semibold tracking-widest text-muted-foreground uppercase">
                       Admin console
                     </span>
                   </SheetTitle>
                   <SheetDescription className="sr-only">
-                    Navigate the Spotlight admin console
+                    Navigate the Gatepass admin console
                   </SheetDescription>
                 </SheetHeader>
 
@@ -265,13 +265,13 @@ export function AdminLayout() {
             <Link to="/admin/events" className="flex min-w-0 items-center gap-2 lg:hidden">
               <BrandMark className="size-7 shrink-0" />
               <span className="truncate text-sm font-semibold tracking-tight">
-                Spotlight <span className="font-normal text-muted-foreground">Admin</span>
+                Gatepass <span className="font-normal text-muted-foreground">Admin</span>
               </span>
             </Link>
 
             {/* Desktop breadcrumb */}
             <div className="hidden min-w-0 items-center gap-2 lg:flex">
-              <span className="text-xs font-semibold text-foreground">Spotlight</span>
+              <span className="text-xs font-semibold text-foreground">Gatepass</span>
               <span className="text-muted-foreground/40" aria-hidden>
                 /
               </span>

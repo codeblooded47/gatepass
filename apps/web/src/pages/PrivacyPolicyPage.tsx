@@ -71,7 +71,7 @@ export function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-          How Spotlight Production (&ldquo;Spotlight&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;)
+          How Gatepass (&ldquo;Gatepass&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;)
           collects, uses, stores, and protects your information when you browse events,
           purchase passes, and attend shows booked through{' '}
           <span className="font-medium text-ink-900 dark:text-white">{SITE_HOST}</span>.
@@ -129,7 +129,7 @@ export function PrivacyPolicyPage() {
             title="2. How we use your information"
           >
             <ul className="list-disc space-y-1.5 pl-5">
-              <li>Create and manage your Spotlight account and sign-in sessions.</li>
+              <li>Create and manage your Gatepass account and sign-in sessions.</li>
               <li>Process ticket orders, confirm payments, and handle cancellations or refunds.</li>
               <li>Generate downloadable PDF tickets and unique QR passes for one-time gate entry.</li>
               <li>Verify passes at event gates and prevent duplicate or unauthorized entry.</li>
@@ -177,7 +177,7 @@ export function PrivacyPolicyPage() {
             <ul className="list-disc space-y-1.5 pl-5">
               <li>
                 An essential, <code>HttpOnly</code>, <code>SameSite=Strict</code> session cookie (
-                <code>spotlight_rt</code>) to keep you securely signed in and refresh your session.
+                <code>gatepass_rt</code>) to keep you securely signed in and refresh your session.
               </li>
               <li>
                 Short-lived access tokens held in browser memory only (cleared when you close the

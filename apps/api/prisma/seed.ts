@@ -55,7 +55,7 @@ async function seedAdmin(): Promise<void> {
 
 async function seedDemoEvent(): Promise<void> {
   if (process.env.SEED_DEMO_EVENT !== 'true') return;
-  const slug = 'spotlight-live-2026';
+  const slug = 'gatepass-live-2026';
   const existing = await prisma.event.findUnique({ where: { slug } });
   if (existing) {
     console.log(`[seed] Demo event already exists: ${slug}`);
@@ -70,8 +70,8 @@ async function seedDemoEvent(): Promise<void> {
   const event = await prisma.event.create({
     data: {
       slug,
-      title: 'Spotlight Live 2026',
-      tagline: 'One night. One stage. Every spotlight on you.',
+      title: 'Gatepass Live 2026',
+      tagline: 'One night. One stage. One pass, effortless entry.',
       description:
         'An evening of live music, dance and comedy under one roof. Experience headline performances, an electric crowd and a production built for the stage — book your spots before they are gone.',
       category: 'Music & Live',

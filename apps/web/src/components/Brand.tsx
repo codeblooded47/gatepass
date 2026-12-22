@@ -1,22 +1,30 @@
 import { cx } from './ui';
 
 /**
- * The Spotlight brand mark — purple tile with cream bubble lettering
- * (source: /image.png in the repo root, resized into /public/logo.png).
+ * Minimalist geometric Gatepass brand mark (forest green tile with ticket notch motif).
  * Decorative: always sits next to visible brand text or a labelled link.
  */
 export function BrandMark({ className }: { className?: string }) {
   return (
-    <img
-      src="/logo.png"
-      alt=""
-      width={512}
-      height={512}
-      draggable={false}
+    <span
+      aria-hidden
       className={cx(
-        'shrink-0 select-none rounded-[22%] object-cover shadow-sm ring-1 ring-black/10',
+        'grid shrink-0 place-items-center rounded-[22%] bg-spot-500 text-white select-none ring-1 ring-black/10',
         className,
       )}
-    />
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        className="size-[58%]"
+        stroke="currentColor"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M4 8.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1.6a1.9 1.9 0 0 0 0 3.8v1.6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1.6a1.9 1.9 0 0 0 0-3.8Z" />
+        <path d="M9.5 12h5" />
+      </svg>
+    </span>
   );
 }

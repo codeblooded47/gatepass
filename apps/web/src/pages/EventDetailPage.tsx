@@ -240,21 +240,14 @@ export function EventDetailPage() {
     <main className="pb-28 lg:pb-20">
       {/* Hero */}
       <section className="relative overflow-hidden bg-ink-950 text-white">
-        {event.bannerUrl ? (
+        {event.bannerUrl && (
           <>
             <img
               src={event.bannerUrl}
               alt={event.title}
-              className="absolute inset-0 size-full object-cover opacity-55"
+              className="absolute inset-0 size-full object-cover opacity-50"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/75 to-ink-950/35" />
-          </>
-        ) : (
-          <>
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -top-44 left-1/2 h-[28rem] w-[48rem] -translate-x-1/2 rounded-full bg-spot-500/25 blur-[110px]"
-            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/75 to-ink-950/40" />
           </>
         )}
 
@@ -296,7 +289,7 @@ export function EventDetailPage() {
           <div className="mt-5 flex items-center gap-3 lg:hidden">
             <Button
               size="lg"
-              className="h-11 w-full rounded-xl bg-spot-500 font-bold text-white shadow-lg shadow-spot-500/30 hover:bg-spot-400 sm:w-auto"
+              className="h-11 w-full rounded-lg bg-spot-500 font-semibold text-white hover:bg-spot-400 sm:w-auto"
               onClick={() => {
                 if (canPay) {
                   setCheckoutOpen(true);
@@ -319,7 +312,7 @@ export function EventDetailPage() {
       <div className="mx-auto grid w-full max-w-5xl gap-8 px-4 py-6 sm:px-6 sm:py-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-10">
         {/* Ticket picker — first on mobile so passes are one tap from the hero. */}
         <aside id="passes" className="order-1 min-w-0 scroll-mt-20 lg:sticky lg:top-24 lg:order-2">
-          <Card className="gap-0 overflow-hidden rounded-2xl border-border p-0 shadow-[0_18px_50px_-24px_rgba(18,10,36,0.28)]">
+          <Card className="gap-0 overflow-hidden rounded-xl border-border p-0 shadow-xs">
             <CardHeader className="gap-1.5 border-b border-white/[0.08] bg-ink-950 px-5 py-5 text-white">
               <CardTitle className="flex items-center gap-2 text-base font-bold tracking-tight">
                 <span className="grid size-8 place-items-center rounded-lg bg-spot-500/25 text-spot-200">

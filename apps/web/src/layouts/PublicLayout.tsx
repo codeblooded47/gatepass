@@ -54,11 +54,11 @@ export function PublicLayout() {
       <header className="sticky top-0 z-40 border-b border-ink-900/[0.06] bg-canvas/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:h-[72px]">
           <div className="flex min-w-0 items-center gap-7">
-            <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Spotlight home">
+            <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Gatepass home">
               <BrandMark className="size-10" />
               <span className="leading-tight">
                 <span className="block text-[16px] font-extrabold tracking-tight text-ink-950">
-                  Spotlight
+                  Gatepass
                 </span>
                 <span className="hidden text-[9px] font-bold tracking-[0.2em] text-spot-600 uppercase min-[380px]:block">
                   Live Events
@@ -103,7 +103,7 @@ export function PublicLayout() {
                     className="inline-flex items-center gap-2 rounded-full border border-border bg-card py-1 pr-2 pl-1 text-sm font-semibold text-ink-900 shadow-xs transition hover:border-spot-300 hover:bg-spot-50 focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none"
                     aria-label="Account menu"
                   >
-                    <span className="grid size-7 place-items-center rounded-full bg-gradient-to-br from-spot-500 to-spot-700 text-[11px] font-bold text-white">
+                    <span className="grid size-7 place-items-center rounded-full bg-spot-500 text-[11px] font-bold text-white">
                       {initialsOf(user.name)}
                     </span>
                     <span className="hidden max-w-32 truncate lg:inline">
@@ -178,17 +178,13 @@ export function PublicLayout() {
         <Outlet />
       </div>
 
-      <footer className="relative overflow-hidden bg-ink-950 text-white">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-32 right-[-5%] size-80 rounded-full bg-spot-500/20 blur-3xl"
-        />
-        <div className="relative mx-auto grid w-full max-w-6xl gap-8 px-5 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] md:py-14">
+      <footer className="border-t border-white/[0.08] bg-ink-950 text-white">
+        <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] md:py-14">
           <div>
             <Link to="/" className="flex w-fit items-center gap-2.5">
               <BrandMark className="size-10" />
               <span className="leading-tight">
-                <span className="block text-base font-extrabold tracking-tight">Spotlight</span>
+                <span className="block text-base font-extrabold tracking-tight">Gatepass</span>
                 <span className="block text-[9px] font-bold tracking-[0.2em] text-spot-300 uppercase">
                   Live Events
                 </span>
@@ -248,7 +244,7 @@ export function PublicLayout() {
         </div>
         <div className="relative border-t border-white/[0.08]">
           <div className="mx-auto flex w-full max-w-6xl items-center justify-center px-6 py-5 text-xs text-white/60 sm:justify-between">
-            <span>© {new Date().getFullYear()} Spotlight Production. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} Gatepass. All rights reserved.</span>
           </div>
         </div>
       </footer>

@@ -77,7 +77,7 @@ export class AuthService {
 
   private get dummyHash(): Promise<string> {
     this.dummyHashPromise ??= bcrypt.hash(
-      'spotlight-timing-guard-value',
+      'gatepass-timing-guard-value',
       BCRYPT_ROUNDS,
     );
     return this.dummyHashPromise;
@@ -404,7 +404,7 @@ export class AuthService {
   }
 
   private get otpSecret(): string {
-    return this.config.get<string>('JWT_SECRET') ?? 'spotlight-otp-secret';
+    return this.config.get<string>('JWT_SECRET') ?? 'gatepass-otp-secret';
   }
 
   private signOtpPayload(payload: {
@@ -450,8 +450,8 @@ export class AuthService {
 
     await this.mail.sendEmail({
       to: email,
-      subject: `${code} is your Spotlight sign-in code`,
-      text: `Your Spotlight verification code is ${code}. It expires in 10 minutes.`,
+      subject: `${code} is your Gatepass sign-in code`,
+      text: `Your Gatepass verification code is ${code}. It expires in 10 minutes.`,
       html: renderOtpEmailHtml({ code, email }),
     });
 

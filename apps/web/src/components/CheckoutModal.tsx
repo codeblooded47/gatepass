@@ -248,7 +248,7 @@ export function CheckoutModal({
       key: stage.keyId,
       amount: stage.amountPaise,
       currency: stage.currency,
-      name: 'Spotlight Production',
+      name: 'Gatepass',
       description: `${event.title} · ${stage.bookingCode}`,
       order_id: stage.orderId,
       callback_url: callbackUrl,

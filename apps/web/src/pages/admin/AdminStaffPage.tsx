@@ -427,7 +427,7 @@ function AddStaffModal({
             onChange={(e) => setEmail(e.target.value)}
             maxLength={254}
             required
-            placeholder="rohan@spotlight.local"
+            placeholder="staff@example.com"
           />
         </Field>
         <Field label="Phone (optional)" htmlFor="staff-phone">

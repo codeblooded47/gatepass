@@ -9,7 +9,7 @@ import './index.css';
 // Auto-reload once when a new deploy replaces hashed lazy chunks.
 window.addEventListener('vite:preloadError', (event) => {
   event.preventDefault();
-  const key = 'spotlight_chunk_reload_at';
+  const key = 'gatepass_chunk_reload_at';
   const last = Number(sessionStorage.getItem(key) ?? 0);
   if (Date.now() - last > 15_000) {
     sessionStorage.setItem(key, String(Date.now()));

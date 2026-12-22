@@ -148,7 +148,7 @@ export function AdminBookingsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `spotlight-bookings-page-${data?.page ?? 1}.csv`;
+    a.download = `gatepass-bookings-page-${data?.page ?? 1}.csv`;
     document.body.appendChild(a);
     a.click();
     a.remove();

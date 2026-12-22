@@ -97,8 +97,8 @@ export async function buildTicketsPdf(
     margin: 0,
     autoFirstPage: false,
     info: {
-      Title: `Spotlight tickets - ${booking.bookingCode}`,
-      Author: 'Spotlight Production',
+      Title: `Gatepass tickets - ${booking.bookingCode}`,
+      Author: 'Gatepass',
       Subject: pdfSafe(event.title),
     },
   });
@@ -162,7 +162,7 @@ export async function buildTicketsPdf(
       .fillColor(COLOR_LAVENDER)
       .font('Helvetica-Bold')
       .fontSize(8.5)
-      .text('SPOTLIGHT PRODUCTION', headerBrandX, CARD_Y + 29, {
+      .text('GATEPASS', headerBrandX, CARD_Y + 29, {
         characterSpacing: 2,
       });
 
@@ -350,7 +350,7 @@ export async function buildTicketsPdf(
       .fillColor(COLOR_MUTED)
       .font('Helvetica')
       .fontSize(8)
-      .text('Spotlight Production', INNER_X, footY, { width: INNER_W / 2 });
+      .text('Gatepass', INNER_X, footY, { width: INNER_W / 2 });
     let footerHost = 'localhost';
     try {
       footerHost = new URL(getPublicWebOrigin()).host;

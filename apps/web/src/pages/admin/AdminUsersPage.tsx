@@ -321,7 +321,7 @@ export function AdminUsersPage() {
         open={inviteOpen}
         onClose={closeInvite}
         title="Invite team member"
-        description="Creates an Admin or Staff account and emails them a temporary password via Spotlight SMTP."
+        description="Creates an Admin or Staff account and emails them a temporary password via Gatepass SMTP."
       >
         {invited ? (
           <div className="space-y-4">

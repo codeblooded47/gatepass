@@ -1,18 +1,18 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { Prisma } from '@prisma/client';
 
-export const TICKET_CODE_PREFIX = 'SPTGCD';
+export const TICKET_CODE_PREFIX = (process.env.TICKET_CODE_PREFIX?.trim().toUpperCase().replace(/[^A-Z0-9]/g, '') || 'GP');
 
-/** Formats a positive integer ticket sequence into SPTGCD01..SPTGCD99..SPTGCD2000+ */
+/** Formats a positive integer ticket sequence into GP01..GP99..GP2000+ */
 export function formatTicketCode(sequenceNumber: number): string {
   const n = Math.max(1, Math.floor(sequenceNumber));
   return `${TICKET_CODE_PREFIX}${String(n).padStart(2, '0')}`;
 }
 
 /**
- * Normalizes admin/user input like "1", "01", "sptgcd01", or "SPTGCD2000"
- * into the canonical uppercase ticket code (e.g. "SPTGCD01").
- * Returns null if the input is not a valid SPTGCD code or positive integer.
+ * Normalizes admin/user input like "1", "01", "gp01", or "GP2000"
+ * into the canonical uppercase ticket code (e.g. "GP01").
+ * Returns null if the input is not a valid GP code or positive integer.
  */
 export function normalizeTicketCode(input: string): string | null {
   const cleaned = input.trim().toUpperCase().replace(/\s+/g, '');
@@ -25,7 +25,7 @@ export function normalizeTicketCode(input: string): string | null {
     return formatTicketCode(n);
   }
 
-  const withPrefix = cleaned.match(/^SPTGCD(\d+)$/);
+  const withPrefix = cleaned.match(new RegExp(`^${TICKET_CODE_PREFIX}(\\d+)$`));
   if (withPrefix) {
     const n = Number.parseInt(withPrefix[1], 10);
     if (!Number.isFinite(n) || n < 1 || n > 999_999) return null;
@@ -35,9 +35,9 @@ export function normalizeTicketCode(input: string): string | null {
   return null;
 }
 
-/** Extracts the numeric sequence from a canonical SPTGCD code, or null. */
+/** Extracts the numeric sequence from a canonical GP code, or null. */
 export function parseTicketSequence(code: string): number | null {
-  const m = code.trim().toUpperCase().match(/^SPTGCD(\d+)$/);
+  const m = code.trim().toUpperCase().match(new RegExp(`^${TICKET_CODE_PREFIX}(\\d+)$`));
   if (!m) return null;
   const n = Number.parseInt(m[1], 10);
   return Number.isFinite(n) && n >= 1 ? n : null;
@@ -99,20 +99,20 @@ export function buildTicketQrUrl(qrToken: string): string {
 
 /**
  * Parses a scanned QR string or manually entered token.
- * - Full URL (`/t/SPTGCD01?sig=...`): extracts code & sig and marks `hasSignature: true`.
- * - Compact `SPTGCD01.<sig>`: extracts code & sig and marks `hasSignature: true`.
- * - Bare `SPTGCD01` (manual entry): extracts canonical code, `hasSignature: false`.
+ * - Full URL (`/t/GP01?sig=...`): extracts code & sig and marks `hasSignature: true`.
+ * - Compact `GP01.<sig>`: extracts code & sig and marks `hasSignature: true`.
+ * - Bare `GP01` (manual entry): extracts canonical code, `hasSignature: false`.
  * - Legacy random token: returns raw token unchanged.
  */
 export function parseScannedToken(rawInput: string): {
   token: string;
   sig: string | null;
-  isSptgcd: boolean;
+  isPrefixedCode: boolean;
 } {
   const raw = rawInput.trim();
-  if (!raw) return { token: '', sig: null, isSptgcd: false };
+  if (!raw) return { token: '', sig: null, isPrefixedCode: false };
 
-  // Full URL: https://tickets.example.com/t/SPTGCD01?sig=...
+  // Full URL: https://tickets.example.com/t/GP01?sig=...
   if (/^https?:\/\//i.test(raw)) {
     try {
       const url = new URL(raw);
@@ -124,7 +124,7 @@ export function parseScannedToken(rawInput: string): {
         return {
           token: normalized ?? code,
           sig,
-          isSptgcd: normalized !== null,
+          isPrefixedCode: normalized !== null,
         };
       }
     } catch {
@@ -132,7 +132,7 @@ export function parseScannedToken(rawInput: string): {
     }
   }
 
-  // Relative path: /t/SPTGCD01?sig=...
+  // Relative path: /t/GP01?sig=...
   if (raw.startsWith('/t/')) {
     try {
       const url = new URL(raw, 'https://placeholder.local');
@@ -144,7 +144,7 @@ export function parseScannedToken(rawInput: string): {
         return {
           token: normalized ?? code,
           sig,
-          isSptgcd: normalized !== null,
+          isPrefixedCode: normalized !== null,
         };
       }
     } catch {
@@ -152,7 +152,7 @@ export function parseScannedToken(rawInput: string): {
     }
   }
 
-  // Compact signed format: SPTGCD01.<sig>
+  // Compact signed format: GP01.<sig>
   const dotIdx = raw.indexOf('.');
   if (dotIdx > 0) {
     const maybeCode = normalizeTicketCode(raw.slice(0, dotIdx));
@@ -160,24 +160,24 @@ export function parseScannedToken(rawInput: string): {
       return {
         token: maybeCode,
         sig: raw.slice(dotIdx + 1).trim() || null,
-        isSptgcd: true,
+        isPrefixedCode: true,
       };
     }
   }
 
-  // Bare SPTGCD code (or plain number like "01")
+  // Bare GP code (or plain number like "01")
   const bare = normalizeTicketCode(raw);
-  if (bare && /^SPTGCD/i.test(raw)) {
-    return { token: bare, sig: null, isSptgcd: true };
+  if (bare && new RegExp(`^${TICKET_CODE_PREFIX}`, 'i').test(raw)) {
+    return { token: bare, sig: null, isPrefixedCode: true };
   }
 
   // Legacy random token
-  return { token: raw, sig: null, isSptgcd: false };
+  return { token: raw, sig: null, isPrefixedCode: false };
 }
 
 /**
- * Finds the next available SPTGCD sequence number inside a Prisma transaction.
- * Scans existing SPTGCD* tokens and returns max + 1 (starting at 1 => SPTGCD01).
+ * Finds the next available GP sequence number inside a Prisma transaction.
+ * Scans existing GP* tokens and returns max + 1 (starting at 1 => GP01).
  */
 export async function nextTicketSequence(tx: Prisma.TransactionClient): Promise<number> {
   const existing = await tx.ticket.findMany({

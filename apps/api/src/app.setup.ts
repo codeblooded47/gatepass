@@ -277,8 +277,8 @@ export function configureApp(
             return;
           }
           const title = isHome
-            ? `${event.title} — Spotlight Tickets`
-            : `${event.title} | Spotlight`;
+            ? `${event.title} — Gatepass Tickets`
+            : `${event.title} | Gatepass`;
           const description = (
             event.tagline ||
             event.description ||

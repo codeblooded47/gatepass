@@ -309,7 +309,7 @@ export function StaffPage() {
         <Link to="/" className="flex min-w-0 items-center gap-2.5">
           <BrandMark className="size-10" />
           <span className="leading-tight">
-            <span className="block text-sm font-extrabold tracking-tight">Spotlight</span>
+            <span className="block text-sm font-extrabold tracking-tight">Gatepass</span>
             <span className="block text-[9px] font-bold tracking-[0.18em] text-spot-300 uppercase">
               Staff panel
             </span>

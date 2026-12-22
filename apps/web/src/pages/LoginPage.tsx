@@ -133,16 +133,11 @@ export function LoginPage() {
   return (
     <div className="grid min-h-dvh bg-canvas lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
       {/* Left brand panel (desktop) */}
-      <aside className="relative hidden flex-col justify-between overflow-hidden bg-ink-950 p-12 text-white lg:flex">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-32 -right-32 size-[32rem] rounded-full bg-spot-500/25 blur-[110px]"
-        />
-
-        <Link to="/" className="relative flex w-fit items-center gap-3">
+      <aside className="hidden flex-col justify-between border-r border-white/[0.06] bg-ink-950 p-12 text-white lg:flex">
+        <Link to="/" className="flex w-fit items-center gap-3">
           <BrandMark className="size-11" />
           <span>
-            <span className="block text-lg font-extrabold tracking-tight">Spotlight</span>
+            <span className="block text-lg font-extrabold tracking-tight">Gatepass</span>
             <span className="block text-[10px] font-bold tracking-[0.22em] text-spot-300 uppercase">
               Live Events
             </span>
@@ -151,7 +146,7 @@ export function LoginPage() {
 
         <div className="relative max-w-md">
           <h2 className="text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-balance">
-            Your tickets, <span className="brand-gradient-text">one tap</span> away.
+            Your tickets, <span className="text-spot-300">one tap</span> away.
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-white/60">
             Sign in or create an account in seconds with your email to view tickets, download PDFs, and manage your bookings.
@@ -174,7 +169,7 @@ export function LoginPage() {
         </div>
 
         <p className="relative text-xs text-white/60">
-          © {new Date().getFullYear()} Spotlight Production
+          © {new Date().getFullYear()} Gatepass
         </p>
       </aside>
 
@@ -185,7 +180,7 @@ export function LoginPage() {
             <Link to="/" className="flex items-center gap-2.5">
               <BrandMark className="size-9" />
               <span className="text-base font-extrabold tracking-tight text-ink-950">
-                Spotlight
+                Gatepass
               </span>
             </Link>
             <Link

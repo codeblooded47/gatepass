@@ -99,10 +99,10 @@ export function AdminBookingDetailPage() {
       const lastCode = booking.tickets[booking.tickets.length - 1]?.qrToken;
       a.download =
         booking.tickets.length === 1 && firstCode
-          ? `spotlight-ticket-${firstCode}.pdf`
+          ? `gatepass-ticket-${firstCode}.pdf`
           : firstCode && lastCode
-            ? `spotlight-tickets-${firstCode}-${lastCode}.pdf`
-            : `spotlight-tickets-${booking.bookingCode}.pdf`;
+            ? `gatepass-tickets-${firstCode}-${lastCode}.pdf`
+            : `gatepass-tickets-${booking.bookingCode}.pdf`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -197,8 +197,8 @@ export function AdminBookingDetailPage() {
     const isConfirmed = booking.status === 'CONFIRMED';
     return [
       isConfirmed
-        ? '*Your Spotlight tickets are confirmed!* 🎟️'
-        : `*Spotlight Booking Update — ${booking.bookingCode}*`,
+        ? '*Your Gatepass tickets are confirmed!* 🎟️'
+        : `*Gatepass Booking Update — ${booking.bookingCode}*`,
       '',
       `Hi *${booking.customer.name}*,`,
       isConfirmed
@@ -213,7 +213,7 @@ export function AdminBookingDetailPage() {
       directBookingUrl,
       '',
       '_Show each QR code once at the gate._',
-      '*Spotlight Production*',
+      '*Gatepass*',
     ].join('\n');
   };
 

@@ -19,7 +19,7 @@ import { LoginDto } from './dto/login.dto.js';
 import { RegisterDto } from './dto/register.dto.js';
 import type { AuthUser } from './types.js';
 
-export const REFRESH_COOKIE = 'spotlight_rt';
+export const REFRESH_COOKIE = 'gatepass_rt';
 
 @Controller('auth')
 export class AuthController {

@@ -115,7 +115,7 @@ export function AdminFinancePage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'spotlight-transactions.csv';
+    a.download = 'gatepass-transactions.csv';
     document.body.appendChild(a);
     a.click();
     a.remove();

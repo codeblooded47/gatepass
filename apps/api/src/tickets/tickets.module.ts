@@ -132,12 +132,12 @@ class AdminTicketsController {
   @Get('qr')
   async singleQr(@Query('code') rawCode?: string) {
     if (!rawCode) {
-      throw new BadRequestException('Enter a ticket code such as SPTGCD01');
+      throw new BadRequestException('Enter a ticket code such as GP01');
     }
     const code = normalizeTicketCode(rawCode);
     if (!code) {
       throw new BadRequestException(
-        'Invalid code. Use format SPTGCD01 (or a number like 1 to 2000+).',
+        'Invalid code. Use format GP01 (or a number like 1 to 2000+).',
       );
     }
 

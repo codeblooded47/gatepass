@@ -75,7 +75,7 @@ export function TicketVerifyPage() {
       <Link to="/" className="mb-6 flex items-center gap-2.5">
         <BrandMark className="size-10" />
         <span className="text-base font-extrabold tracking-tight text-ink-950 dark:text-white">
-          Spotlight
+          Gatepass
         </span>
       </Link>
 

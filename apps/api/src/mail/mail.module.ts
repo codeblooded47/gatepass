@@ -66,7 +66,7 @@ export class MailService {
       throw new Error('SMTP is not configured');
     }
     const info = await transporter.sendMail({
-      from: `"Spotlight Production" <${this.fromAddress}>`,
+      from: `"Gatepass" <${this.fromAddress}>`,
       to: params.to,
       subject: params.subject,
       text: params.text,
@@ -96,7 +96,7 @@ export class MailService {
       const metaHtml = typeof meta?.html === 'string' ? meta.html : undefined;
       const result = await this.sendEmail({
         to: row.recipient,
-        subject: row.subject || 'Spotlight Production Update',
+        subject: row.subject || 'Gatepass Update',
         text: row.body,
         html: html ?? metaHtml,
       });

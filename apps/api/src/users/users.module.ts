@@ -138,8 +138,8 @@ export class UsersService {
       try {
         await this.mail.sendEmail({
           to: email,
-          subject: `You're invited to Spotlight as ${roleLabel}`,
-          text: `Hi ${name},\n\nYou have been invited to Spotlight as ${roleLabel}.\n\nSign in at: ${loginUrl}\nEmail: ${email}\nTemporary password: ${tempPassword}\n\nPlease change your password after signing in.`,
+          subject: `You're invited to Gatepass as ${roleLabel}`,
+          text: `Hi ${name},\n\nYou have been invited to Gatepass as ${roleLabel}.\n\nSign in at: ${loginUrl}\nEmail: ${email}\nTemporary password: ${tempPassword}\n\nPlease change your password after signing in.`,
           html: renderAdminInviteEmailHtml({
             name,
             email,

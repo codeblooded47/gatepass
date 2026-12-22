@@ -1,4 +1,4 @@
-// Spotlight Production — Event Ticket Booking & Management Platform
+// Gatepass — Event Ticket Booking & Management Platform
 // Prisma ORM v6 (PostgreSQL connector). Money is stored as integer paise (INR).
 
 generator client {

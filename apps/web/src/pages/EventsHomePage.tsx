@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { Badge, Button, EmptyState, ErrorBanner, cx } from '../components/ui';
+import { Button, EmptyState, ErrorBanner, cx } from '../components/ui';
 import { buttonVariants } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { Skeleton } from '../components/ui/skeleton';
@@ -102,13 +102,8 @@ export function EventsHomePage() {
   return (
     <main className="overflow-x-clip">
       {/* Above-the-fold Hero — action button always visible on mobile & desktop */}
-      <section className="relative overflow-hidden bg-ink-950 text-white">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-44 left-1/2 h-[28rem] w-[52rem] -translate-x-1/2 rounded-full bg-spot-500/25 blur-[110px]"
-        />
-
-        <div className="relative mx-auto w-full max-w-6xl px-4 pt-6 pb-8 sm:px-6 sm:pt-12 sm:pb-14 lg:py-16">
+      <section className="border-b border-white/[0.06] bg-ink-950 text-white">
+        <div className="mx-auto w-full max-w-6xl px-4 pt-6 pb-8 sm:px-6 sm:pt-12 sm:pb-14 lg:py-16">
           {featured ? (
             <div className="grid items-center gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
               {/* Mobile shows artwork compactly above details or beside on desktop */}
@@ -144,7 +139,7 @@ export function EventsHomePage() {
                     to={`/events/${featured.slug}`}
                     className={cx(
                       buttonVariants({ size: 'lg' }),
-                      'group h-12 w-full rounded-xl bg-spot-500 px-6 text-[15px] font-bold text-white shadow-lg shadow-spot-500/30 transition hover:bg-spot-400 sm:w-auto sm:px-7',
+                      'group h-12 w-full rounded-lg bg-spot-500 px-6 text-[15px] font-semibold text-white transition hover:bg-spot-400 sm:w-auto sm:px-7',
                     )}
                   >
                     <Ticket className="size-4" aria-hidden />
@@ -165,7 +160,7 @@ export function EventsHomePage() {
               {/* Hero Artwork Card */}
               <Link
                 to={`/events/${featured.slug}`}
-                className="group order-1 block overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/40 lg:order-2"
+                className="group order-1 block overflow-hidden rounded-xl border border-white/10 lg:order-2"
               >
                 <EventArtwork
                   event={featured}
@@ -378,39 +373,29 @@ function EventArtwork({
   return (
     <div
       className={cx(
-        'relative isolate overflow-hidden bg-gradient-to-br from-ink-950 via-[#2a1550] to-spot-700 text-white',
+        'relative flex flex-col justify-between overflow-hidden bg-spot-700 p-4 text-white sm:p-6',
         className,
       )}
     >
-      <div
-        aria-hidden
-        className="absolute -top-16 -right-12 size-56 rounded-full bg-spot-400/30 blur-3xl"
-      />
+      <div className="flex items-center justify-between gap-3">
+        <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-spot-200 uppercase">
+          <ShieldCheck className="size-3" aria-hidden />
+          {event.category ?? 'Live Event'}
+        </span>
+      </div>
 
-      <div className="relative flex size-full flex-col justify-between p-4 sm:p-6">
-        <div className="flex items-center justify-between gap-3">
-          <Badge tone="neutral" className="border-white/15 bg-white/10 text-[10px] tracking-[0.14em] text-spot-100 uppercase">
-            <ShieldCheck className="size-3 text-spot-300" aria-hidden />
-            {event.category ?? 'Live Event'}
-          </Badge>
+      <div className="flex items-end justify-between gap-3 border-t border-white/15 pt-4">
+        <div>
+          <p className="text-[10px] font-semibold tracking-[0.18em] text-spot-200 uppercase">
+            {weekday} · {month}
+          </p>
+          <p className="mt-0.5 text-4xl leading-none font-bold tracking-tight tabular-nums text-white sm:text-5xl">
+            {day}
+          </p>
         </div>
-
-        <div className="flex items-end justify-between gap-3">
-          <div className="rounded-2xl border border-white/15 bg-white/[0.1] px-3.5 py-2.5 shadow-xl shadow-black/25 backdrop-blur-md sm:px-4 sm:py-3">
-            <p className="text-[9px] font-bold tracking-[0.2em] text-spot-200 uppercase sm:text-[10px]">
-              {weekday}
-            </p>
-            <p className="mt-0.5 text-4xl leading-none font-extrabold tracking-tight text-cream-100 sm:text-5xl">
-              {day}
-            </p>
-            <p className="mt-1 text-[10px] font-bold tracking-[0.24em] text-white/75 uppercase sm:text-[11px]">
-              {month}
-            </p>
-          </div>
-          <div className="min-w-0 text-right">
-            <p className="truncate text-xs font-bold text-white/90 sm:text-sm">{event.venueName}</p>
-            <p className="mt-0.5 text-[11px] text-white/60 sm:text-xs">{event.city}</p>
-          </div>
+        <div className="min-w-0 text-right">
+          <p className="truncate text-xs font-semibold text-white/90 sm:text-sm">{event.venueName}</p>
+          <p className="mt-0.5 text-[11px] text-white/65 sm:text-xs">{event.city}</p>
         </div>
       </div>
     </div>
@@ -437,7 +422,7 @@ function EventCard({ event }: { event: PublicEvent }) {
       to={`/events/${event.slug}`}
       className="group block h-full rounded-2xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:ring-offset-2"
     >
-      <Card className="surface-card h-full gap-0 overflow-hidden rounded-2xl p-0 transition duration-300 group-hover:-translate-y-0.5 group-hover:shadow-xl group-hover:shadow-ink-950/[0.08]">
+      <Card className="surface-card h-full gap-0 overflow-hidden rounded-xl p-0 transition duration-200 group-hover:border-spot-400/70">
         <EventArtwork event={event} className="aspect-[16/9] w-full" />
         <CardContent className="flex flex-1 flex-col p-4 sm:p-5">
           <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-spot-600">

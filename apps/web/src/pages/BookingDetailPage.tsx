@@ -106,10 +106,10 @@ export function BookingDetailPage() {
       const lastCode = booking.tickets[booking.tickets.length - 1]?.qrToken;
       a.download =
         booking.tickets.length === 1 && firstCode
-          ? `spotlight-ticket-${firstCode}.pdf`
+          ? `gatepass-ticket-${firstCode}.pdf`
           : firstCode && lastCode
-            ? `spotlight-tickets-${firstCode}-${lastCode}.pdf`
-            : `spotlight-tickets-${booking.bookingCode}.pdf`;
+            ? `gatepass-tickets-${firstCode}-${lastCode}.pdf`
+            : `gatepass-tickets-${booking.bookingCode}.pdf`;
       document.body.appendChild(a);
       a.click();
       a.remove();

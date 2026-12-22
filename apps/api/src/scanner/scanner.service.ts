@@ -112,7 +112,7 @@ export class ScannerService {
     const token = parsed.token;
     const now = new Date();
     const signatureInvalid =
-      parsed.isSptgcd &&
+      parsed.isPrefixedCode &&
       parsed.sig !== null &&
       !verifyTicketSignature(token, parsed.sig);
 
@@ -132,7 +132,7 @@ export class ScannerService {
     let result: ScanResult = ScanResult.INVALID;
     let message = signatureInvalid
       ? 'Invalid or forged QR signature'
-      : parsed.isSptgcd
+      : parsed.isPrefixedCode
         ? `Ticket ${token} has not been purchased yet`
         : 'This pass code is not recognised';
     let previouslyScannedAt: Date | null = null;
