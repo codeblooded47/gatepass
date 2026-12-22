@@ -8,6 +8,18 @@ An open-source event ticketing, signed QR pass verification, and gate check-in p
 
 ---
 
+## Screenshots
+
+| Event Home | Event Detail & Pass Picker |
+|---|---|
+| ![Gatepass Home](docs/screenshots/home.png) | ![Gatepass Event Detail](docs/screenshots/event-detail.png) |
+
+| Passwordless Email Sign-in | Signed QR Pass Verification |
+|---|---|
+| ![Gatepass Sign in](docs/screenshots/login.png) | ![Gatepass QR Verification](docs/screenshots/verify.png) |
+
+---
+
 ## Tech Stack
 
 | Layer | Stack |

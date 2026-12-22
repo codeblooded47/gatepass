@@ -545,7 +545,7 @@ export function EventDetailPage() {
                       key={`${artist.name}-${i}`}
                       className="flex items-center gap-3 px-4 py-3"
                     >
-                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-cream-100 to-spot-200 text-xs font-extrabold text-ink-950">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-spot-100 text-xs font-bold text-spot-700 dark:bg-spot-500/15 dark:text-spot-300">
                         {artist.name
                           .split(/\s+/)
                           .slice(0, 2)
