@@ -22,11 +22,12 @@ jobs:
       - name: Install dependencies
         run: bun install
 
-      - name: Validate Prisma schemas (MongoDB, PostgreSQL, MySQL)
+      - name: Validate Prisma schemas (MongoDB, PostgreSQL, Supabase, MySQL)
         working-directory: apps/api
         run: |
           DATABASE_URL="mongodb://127.0.0.1:27017/ticketing?replicaSet=rs0" ./node_modules/.bin/prisma validate --schema=prisma/schemas/mongodb.prisma
           DATABASE_URL="postgresql://postgres:postgres@127.0.0.1:5432/ticketing?schema=public" ./node_modules/.bin/prisma validate --schema=prisma/schemas/postgresql.prisma
+          DATABASE_URL="postgresql://postgres:postgres@127.0.0.1:6543/postgres?pgbouncer=true" DIRECT_URL="postgresql://postgres:postgres@127.0.0.1:5432/postgres" ./node_modules/.bin/prisma validate --schema=prisma/schemas/supabase.prisma
           DATABASE_URL="mysql://root:password@127.0.0.1:3306/ticketing" ./node_modules/.bin/prisma validate --schema=prisma/schemas/mysql.prisma
 
       - name: Generate Prisma client

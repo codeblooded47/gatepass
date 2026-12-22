@@ -14,6 +14,7 @@
     "test": "bun --filter api test",
     "db:use:mongodb": "bun --filter api db:use:mongodb",
     "db:use:postgres": "bun --filter api db:use:postgres",
+    "db:use:supabase": "bun --filter api db:use:supabase",
     "db:use:mysql": "bun --filter api db:use:mysql",
     "db:push": "bun --filter api db:push",
     "db:generate": "bun --filter api db:generate",

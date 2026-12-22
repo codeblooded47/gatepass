@@ -15,14 +15,16 @@ const aliases = {
   pg: 'postgresql',
   postgres: 'postgresql',
   postgresql: 'postgresql',
+  supabase: 'supabase',
+  sb: 'supabase',
   mysql: 'mysql',
 };
 
 const provider = aliases[raw];
 if (!provider) {
   console.error(
-    'Usage: bun scripts/use-db.mjs <mongodb|postgresql|mysql>\n' +
-      'Example: bun run db:use:mongodb',
+    'Usage: bun scripts/use-db.mjs <mongodb|postgresql|supabase|mysql>\n' +
+      'Example: bun run db:use:supabase',
   );
   process.exit(1);
 }

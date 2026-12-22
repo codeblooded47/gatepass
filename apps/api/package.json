@@ -18,6 +18,7 @@
     "typecheck": "tsc --noEmit",
     "db:use:mongodb": "bun scripts/use-db.mjs mongodb",
     "db:use:postgres": "bun scripts/use-db.mjs postgresql",
+    "db:use:supabase": "bun scripts/use-db.mjs supabase",
     "db:use:mysql": "bun scripts/use-db.mjs mysql",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",

@@ -90,15 +90,16 @@ bun run dev
 
 ## Pluggable Database (Prisma)
 
-Switch between MongoDB, PostgreSQL, and MySQL in one command:
+Switch between MongoDB, PostgreSQL, Supabase, and MySQL in one command:
 
 ```sh
 bun run db:use:mongodb    # MongoDB (default)
 bun run db:use:postgres   # PostgreSQL
+bun run db:use:supabase   # Supabase (PostgreSQL with DATABASE_URL + DIRECT_URL)
 bun run db:use:mysql      # MySQL
 ```
 
-Then update `DATABASE_URL` in `apps/api/.env` and run:
+Then update `DATABASE_URL` (and `DIRECT_URL` for Supabase) in `apps/api/.env` and run:
 
 ```sh
 bun run db:generate && bun run db:push
